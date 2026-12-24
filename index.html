@@ -1,0 +1,667 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<link rel="icon" href="data:,">
+<title>AURELLE — Fine Jewellery Maison</title>
+<meta name="description" content="AURELLE fine jewellery: diamond rings, emerald earrings, pearl strands and bespoke pieces hand-finished in our atelier.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Marcellus&family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Jost:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#e9ede4; --bg2:#dde4d6; --panel:#f4f6ef; --ink:#0b2a20; --muted:#4c6357;
+  --emerald:#07362a; --emerald2:#0a4a38; --gold:#a87f35; --gold2:#c9a45c; --line:rgba(11,42,32,.16);
+  --card:#f7f8f2; --shadow:0 24px 60px rgba(7,54,42,.18);
+}
+@media (prefers-color-scheme:dark){
+  :root{--bg:#04150f;--bg2:#06231a;--panel:#082a1f;--ink:#f0ead8;--muted:#a9bda9;--emerald:#03100b;--emerald2:#0a4a38;--gold:#c9a45c;--gold2:#e6c98a;--line:rgba(230,201,138,.18);--card:#07241a;--shadow:0 24px 60px rgba(0,0,0,.5)}
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:Jost,system-ui,sans-serif;font-weight:300;line-height:1.6;padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px));overflow-x:hidden}
+img{max-width:100%;display:block}
+button,input,select,textarea{font:inherit}
+button{cursor:pointer;min-height:40px}
+a{color:inherit}
+h1,h2,h3{font-family:Marcellus,serif;font-weight:400;line-height:1.08;margin:0}
+.wrap{width:min(1240px,92vw);margin:0 auto}
+.eyebrow{letter-spacing:.34em;text-transform:uppercase;font-size:.68rem;font-weight:500;color:var(--gold)}
+.btn{display:inline-flex;align-items:center;gap:.6rem;padding:.85rem 1.7rem;border:1px solid var(--gold);background:var(--gold);color:#fff8ea;text-decoration:none;letter-spacing:.18em;text-transform:uppercase;font-size:.72rem;font-weight:500;transition:.3s;border-radius:999px}
+.btn:hover{background:transparent;color:var(--gold)}
+.btn.ghost{background:transparent;color:var(--ink);border-color:var(--line)}
+.btn.ghost:hover{border-color:var(--gold);color:var(--gold)}
+/* top */
+.announce{background:var(--emerald);color:#e6c98a;text-align:center;font-size:.7rem;letter-spacing:.28em;text-transform:uppercase;padding:.55rem 1rem}
+header{position:sticky;top:0;z-index:50;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+.nav{display:flex;align-items:center;justify-content:space-between;gap:1rem;padding:.9rem 0}
+.logo{font-family:Marcellus,serif;font-size:1.55rem;letter-spacing:.42em;text-decoration:none}
+.logo span{color:var(--gold)}
+.navlinks{display:flex;gap:2rem}
+.navlinks a{text-decoration:none;letter-spacing:.2em;text-transform:uppercase;font-size:.72rem;font-weight:500;padding:.6rem 0}
+.navlinks a:hover{color:var(--gold)}
+.navacts{display:flex;gap:.6rem;align-items:center}
+.iconbtn{position:relative;width:44px;height:44px;border-radius:50%;border:1px solid var(--line);background:transparent;color:var(--ink);font-size:1.05rem;display:grid;place-items:center}
+.iconbtn:hover{border-color:var(--gold);color:var(--gold)}
+.count{position:absolute;top:-4px;right:-4px;background:var(--gold);color:#fff;font-size:.62rem;font-weight:600;min-width:19px;height:19px;border-radius:99px;display:grid;place-items:center;padding:0 4px}
+/* hero */
+.hero{position:relative;padding:3.5rem 0 0;overflow:hidden}
+#sparkles{position:absolute;inset:0;pointer-events:none;opacity:.8}
+.hero-grid{position:relative;display:grid;grid-template-columns:1.05fr .95fr;gap:3rem;align-items:center}
+.hero h1{font-size:clamp(2.9rem,7vw,5.6rem);margin:1.1rem 0}
+.hero h1 em{font-family:"Cormorant Garamond",serif;font-style:italic;color:var(--gold);font-size:1.12em}
+.hero p.lead{font-size:1.08rem;color:var(--muted);max-width:34rem}
+.hero-cta{display:flex;gap:.8rem;flex-wrap:wrap;margin:2rem 0 2.6rem}
+.hero-stats{display:flex;gap:2.4rem;flex-wrap:wrap;border-top:1px solid var(--line);padding-top:1.4rem}
+.hero-stats b{font-family:Marcellus,serif;font-weight:400;font-size:1.5rem;display:block;color:var(--gold)}
+.hero-stats small{letter-spacing:.18em;text-transform:uppercase;font-size:.62rem;color:var(--muted)}
+.arch{position:relative;justify-self:center;width:min(430px,88vw)}
+.arch .frame{border-radius:999px 999px 18px 18px;overflow:hidden;border:1px solid var(--gold2);padding:10px;background:var(--panel)}
+.arch .frame img{border-radius:999px 999px 12px 12px;height:560px;width:100%;object-fit:cover;object-position:top}
+.orbit{position:absolute;left:-58px;bottom:56px;width:132px;height:132px}
+.orbit svg{width:100%;height:100%;animation:spin 18s linear infinite}
+.orbit text{font-size:10.5px;letter-spacing:3.5px;fill:var(--gold);text-transform:uppercase;font-family:Jost,sans-serif}
+.orbit .core{position:absolute;inset:0;display:grid;place-items:center;font-size:1.5rem;color:var(--gold)}
+@keyframes spin{to{transform:rotate(360deg)}}
+.price-chip{position:absolute;right:-14px;top:96px;background:var(--emerald);color:#f0ead8;border:1px solid var(--gold2);border-radius:14px;padding:.8rem 1rem;box-shadow:var(--shadow)}
+.price-chip small{display:block;letter-spacing:.2em;text-transform:uppercase;font-size:.58rem;color:#e6c98a}
+.price-chip b{font-family:Marcellus,serif;font-weight:400;font-size:1.05rem}
+.vertical{position:absolute;right:1.2rem;top:50%;transform:rotate(90deg) translateX(-50%);transform-origin:right;letter-spacing:.5em;font-size:.62rem;text-transform:uppercase;color:var(--muted);white-space:nowrap}
+/* marquee */
+.marquee{margin-top:3.5rem;background:var(--emerald);color:#e6c98a;overflow:hidden;padding:.85rem 0;border-block:1px solid var(--gold2)}
+.marquee-track{display:flex;gap:3rem;width:max-content;animation:marq 26s linear infinite;font-family:Marcellus,serif;letter-spacing:.3em;text-transform:uppercase;font-size:.8rem;white-space:nowrap}
+@keyframes marq{to{transform:translateX(-50%)}}
+section{padding:5.5rem 0}
+.sec-head{display:flex;align-items:end;justify-content:space-between;gap:2rem;flex-wrap:wrap;margin-bottom:2.6rem}
+.sec-head h2{font-size:clamp(2rem,4.5vw,3.2rem);margin-top:.7rem}
+.sec-head h2 em{font-family:"Cormorant Garamond",serif;font-style:italic;color:var(--gold)}
+.sec-head p{color:var(--muted);max-width:26rem;margin:0}
+/* collection */
+.filters{display:flex;gap:.55rem;flex-wrap:wrap;margin-bottom:2.2rem}
+.filters button{padding:.6rem 1.25rem;border-radius:999px;border:1px solid var(--line);background:transparent;color:var(--ink);letter-spacing:.16em;text-transform:uppercase;font-size:.68rem;font-weight:500;transition:.25s}
+.filters button.active,.filters button:hover{background:var(--emerald);color:#e6c98a;border-color:var(--emerald)}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1.6rem}
+.pcard{background:var(--card);border:1px solid var(--line);border-radius:20px;overflow:hidden;transition:transform .35s,box-shadow .35s}
+.pcard:nth-child(3n+2){transform:translateY(26px)}
+.pcard:hover{box-shadow:var(--shadow)}
+.pcard .ph{position:relative;overflow:hidden;cursor:pointer}
+.pcard .ph img{height:320px;width:100%;object-fit:cover;transition:transform .8s cubic-bezier(.2,.7,.2,1)}
+.pcard:hover .ph img{transform:scale(1.07)}
+.tag{position:absolute;left:14px;top:14px;background:rgba(4,21,15,.82);color:#e6c98a;font-size:.6rem;letter-spacing:.24em;text-transform:uppercase;padding:.4rem .7rem;border-radius:99px;border:1px solid rgba(230,201,138,.5)}
+.wish{position:absolute;right:12px;top:12px;width:42px;height:42px;border-radius:50%;border:1px solid rgba(230,201,138,.6);background:rgba(4,21,15,.55);color:#f0ead8;font-size:1rem;display:grid;place-items:center}
+.wish.on{color:#ff8fa3;border-color:#ff8fa3}
+.pbody{padding:1.3rem 1.4rem 1.5rem}
+.pbody small{letter-spacing:.26em;text-transform:uppercase;font-size:.62rem;color:var(--gold);font-weight:500}
+.pbody h3{font-size:1.35rem;margin:.35rem 0 .3rem}
+.pbody p{color:var(--muted);font-size:.92rem;margin:0 0 1rem}
+.prow{display:flex;align-items:center;justify-content:space-between;gap:1rem}
+.price{font-family:Marcellus,serif;font-size:1.15rem}
+.price s{color:var(--muted);font-size:.85rem;margin-right:.4rem}
+.addbtn{padding:.65rem 1.2rem;border-radius:999px;border:1px solid var(--gold);background:transparent;color:var(--gold);letter-spacing:.14em;text-transform:uppercase;font-size:.66rem;font-weight:600;transition:.25s}
+.addbtn:hover{background:var(--gold);color:#fff8ea}
+.hidden{display:none!important}
+/* configurator */
+.atelier-band{background:var(--emerald);color:#f0ead8;position:relative;overflow:hidden}
+.atelier-band .eyebrow{color:#e6c98a}
+.atelier-band h2 em{color:#e6c98a}
+.conf{display:grid;grid-template-columns:1fr 1fr;gap:3.5rem;align-items:center}
+.ring-stage{position:relative;display:grid;place-items:center;padding:2rem 0}
+.ring-stage::before{content:"";position:absolute;width:380px;height:380px;max-width:86vw;aspect-ratio:1;border-radius:50%;border:1px solid rgba(230,201,138,.35)}
+.ring-stage::after{content:"";position:absolute;width:300px;height:300px;max-width:70vw;aspect-ratio:1;border-radius:50%;background:radial-gradient(circle,rgba(201,164,92,.28),transparent 65%)}
+#ringSvg{position:relative;z-index:1;width:min(340px,78vw);filter:drop-shadow(0 30px 40px rgba(0,0,0,.45));transition:transform .5s}
+.opt-label{letter-spacing:.26em;text-transform:uppercase;font-size:.64rem;color:#e6c98a;font-weight:500;margin:1.5rem 0 .7rem}
+.swatches{display:flex;gap:.7rem;flex-wrap:wrap}
+.swatch{display:flex;align-items:center;gap:.55rem;padding:.55rem 1rem .55rem .6rem;border-radius:999px;border:1px solid rgba(230,201,138,.35);background:transparent;color:#f0ead8;font-size:.85rem;transition:.25s}
+.swatch i{width:22px;height:22px;border-radius:50%;display:block;border:2px solid rgba(255,255,255,.35)}
+.swatch.active{border-color:#e6c98a;background:rgba(230,201,138,.14)}
+input[type=range]{width:100%;accent-color:var(--gold2);height:40px}
+.carat-row{display:flex;justify-content:space-between;align-items:baseline}
+.carat-row b{font-family:Marcellus,serif;font-weight:400;font-size:1.4rem;color:#e6c98a}
+.conf-price{display:flex;align-items:center;justify-content:space-between;gap:1rem;border-top:1px solid rgba(230,201,138,.3);margin-top:1.8rem;padding-top:1.4rem;flex-wrap:wrap}
+.conf-price small{display:block;letter-spacing:.24em;text-transform:uppercase;font-size:.6rem;color:#a9bda9}
+.conf-price b{font-family:Marcellus,serif;font-weight:400;font-size:1.9rem;color:#e6c98a}
+/* craft */
+.craft{display:grid;grid-template-columns:1.05fr .95fr;gap:3.5rem;align-items:center}
+.craft .imgwrap{position:relative}
+.craft .imgwrap img{border-radius:22px;height:520px;width:100%;object-fit:cover}
+.craft .imgwrap::after{content:"";position:absolute;inset:16px -16px -16px 16px;border:1px solid var(--gold2);border-radius:22px;z-index:-1}
+.step{display:flex;gap:1.4rem;padding:1.25rem 0;border-bottom:1px solid var(--line)}
+.step:last-child{border-bottom:0}
+.step b{font-family:"Cormorant Garamond",serif;font-style:italic;font-size:1.7rem;color:var(--gold);line-height:1}
+.step h3{font-size:1.15rem;margin-bottom:.25rem}
+.step p{margin:0;color:var(--muted);font-size:.94rem}
+/* gems */
+.gem-tabs{display:flex;gap:.55rem;flex-wrap:wrap;margin-bottom:1.8rem}
+.gem-tabs button{padding:.65rem 1.4rem;border-radius:999px;border:1px solid var(--line);background:transparent;color:var(--ink);letter-spacing:.16em;text-transform:uppercase;font-size:.68rem;font-weight:500}
+.gem-tabs button.active{background:var(--gold);border-color:var(--gold);color:#fff8ea}
+.gem-panel{display:grid;grid-template-columns:.9fr 1.1fr;gap:0;background:var(--card);border:1px solid var(--line);border-radius:24px;overflow:hidden}
+.gem-panel img{height:100%;min-height:340px;width:100%;object-fit:cover}
+.gem-info{padding:2.4rem}
+.gem-info h3{font-size:2rem;margin:.5rem 0}
+.gem-info p{color:var(--muted)}
+.gem-facts{display:grid;grid-template-columns:repeat(3,1fr);gap:1rem;margin-top:1.6rem;border-top:1px solid var(--line);padding-top:1.4rem}
+.gem-facts b{font-family:Marcellus,serif;font-weight:400;font-size:1.15rem;display:block;color:var(--gold)}
+.gem-facts small{letter-spacing:.16em;text-transform:uppercase;font-size:.58rem;color:var(--muted)}
+/* voices + visit */
+.voices{display:grid;grid-template-columns:repeat(3,1fr);gap:1.6rem}
+.voice{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:2rem}
+.voice .stars{color:var(--gold);letter-spacing:.3em}
+.voice p{font-family:"Cormorant Garamond",serif;font-size:1.25rem;font-style:italic;line-height:1.45}
+.voice small{letter-spacing:.2em;text-transform:uppercase;font-size:.62rem;color:var(--muted)}
+.visit{display:grid;grid-template-columns:1fr 1fr;gap:3.5rem}
+form .field{margin-bottom:1.1rem}
+label{display:block;letter-spacing:.2em;text-transform:uppercase;font-size:.62rem;font-weight:500;color:var(--muted);margin-bottom:.45rem}
+input,select,textarea{width:100%;padding:.85rem 1rem;border:1px solid var(--line);border-radius:12px;background:var(--card);color:var(--ink);min-height:48px}
+input:focus,select:focus,textarea:focus{outline:2px solid var(--gold2);border-color:transparent}
+.faq details{border-bottom:1px solid var(--line);padding:1.1rem 0}
+.faq summary{cursor:pointer;font-family:Marcellus,serif;font-size:1.1rem;list-style:none;display:flex;justify-content:space-between;gap:1rem;padding:.4rem 0}
+.faq summary::after{content:"+";color:var(--gold);font-size:1.3rem;line-height:1}
+.faq details[open] summary::after{content:"–"}
+.faq p{color:var(--muted);margin:.4rem 0 0}
+footer{background:var(--emerald);color:#cfe0d2;padding:4rem 0 2rem}
+.foot{display:grid;grid-template-columns:1.4fr 1fr 1fr 1fr;gap:2.5rem}
+footer h3{color:#e6c98a;font-size:1rem;letter-spacing:.3em;text-transform:uppercase;margin-bottom:1rem}
+footer a{display:block;text-decoration:none;padding:.35rem 0;color:#cfe0d2}
+footer a:hover{color:#e6c98a}
+.foot-bottom{border-top:1px solid rgba(230,201,138,.25);margin-top:3rem;padding-top:1.4rem;display:flex;justify-content:space-between;gap:1rem;flex-wrap:wrap;font-size:.82rem;color:#8fae97}
+/* drawer / modal / toast */
+.scrim{position:fixed;inset:0;background:rgba(3,16,11,.62);backdrop-filter:blur(4px);z-index:80;opacity:0;pointer-events:none;transition:.3s}
+.scrim.open{opacity:1;pointer-events:auto}
+.drawer{visibility:hidden;position:fixed;top:0;right:0;height:100dvh;width:min(420px,94vw);background:var(--panel);z-index:90;transform:translateX(105%);transition:transform .45s cubic-bezier(.2,.8,.2,1),visibility 0s .45s;display:flex;flex-direction:column;box-shadow:var(--shadow)}
+.drawer.open{transform:none;visibility:visible;transition:transform .45s cubic-bezier(.2,.8,.2,1),visibility 0s}
+.drawer-head{display:flex;align-items:center;justify-content:space-between;padding:1.3rem 1.5rem;border-bottom:1px solid var(--line)}
+.drawer-head h3{font-size:1.4rem}
+.drawer-body{flex:1;overflow:auto;padding:1.2rem 1.5rem}
+.bag-item{display:flex;gap:1rem;padding:1rem 0;border-bottom:1px solid var(--line)}
+.bag-item img{width:74px;height:74px;object-fit:cover;border-radius:12px}
+.bag-item h4{margin:0;font-family:Marcellus,serif;font-weight:400}
+.bag-item small{color:var(--muted)}
+.qty{display:inline-flex;align-items:center;gap:.2rem;border:1px solid var(--line);border-radius:99px;margin-top:.45rem}
+.qty button{width:36px;height:36px;border:0;background:transparent;color:var(--ink);font-size:1rem}
+.remove{background:none;border:0;color:var(--muted);text-decoration:underline;padding:.4rem 0;font-size:.8rem}
+.drawer-foot{padding:1.4rem 1.5rem calc(1.4rem + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));border-top:1px solid var(--line)}
+.total-row{display:flex;justify-content:space-between;font-family:Marcellus,serif;font-size:1.2rem;margin-bottom:1rem}
+.drawer-foot .btn{width:100%;justify-content:center;margin-bottom:.6rem}
+.empty{text-align:center;color:var(--muted);padding:3rem 1rem}
+.empty .big{font-size:2.6rem;color:var(--gold)}
+.modal{position:fixed;inset:0;z-index:95;display:none;place-items:center;padding:1rem}
+.modal.open{display:grid}
+.modal-card{position:relative;background:var(--panel);border-radius:24px;max-width:860px;width:100%;max-height:92dvh;overflow:auto;display:grid;grid-template-columns:1fr 1fr;box-shadow:var(--shadow)}
+.modal-card>img{height:100%;min-height:420px;width:100%;object-fit:cover}
+.modal-info{padding:2.2rem}
+.modal-info h3{font-size:1.9rem;margin:.5rem 0}
+.modal-info p{color:var(--muted)}
+.close-x{position:absolute;top:12px;right:12px;width:44px;height:44px;border-radius:50%;border:1px solid var(--line);background:var(--panel);color:var(--ink);font-size:1.1rem;z-index:2}
+.sizes{display:flex;gap:.5rem;flex-wrap:wrap;margin:.6rem 0 1.4rem}
+.sizes button{width:46px;height:46px;border-radius:50%;border:1px solid var(--line);background:transparent;color:var(--ink)}
+.sizes button.active{background:var(--emerald);color:#e6c98a;border-color:var(--emerald)}
+.toast{position:fixed;left:50%;bottom:calc(1.4rem + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));transform:translate(-50%,140%);background:var(--emerald);color:#f0ead8;border:1px solid var(--gold2);padding:.9rem 1.5rem;border-radius:999px;z-index:120;transition:transform .45s cubic-bezier(.2,.8,.2,1);box-shadow:var(--shadow);max-width:92vw;text-align:center}
+.toast.show{transform:translate(-50%,0)}
+.reveal{transform:translateY(18px);transition:transform .8s}
+.reveal.in{transform:none}
+@media (max-width:960px){
+  .navlinks{display:none}
+  .hero-grid,.conf,.craft,.visit{grid-template-columns:1fr}
+  .grid,.voices{grid-template-columns:1fr 1fr}
+  .pcard:nth-child(3n+2){transform:none}
+  .gem-panel,.modal-card{grid-template-columns:1fr}
+  .modal-card>img{min-height:280px;height:300px}
+  .foot{grid-template-columns:1fr 1fr}
+  .vertical{display:none}
+  .arch .frame img{height:480px}
+  .orbit{left:-8px}
+  .price-chip{right:2px}
+  section{padding:3.8rem 0}
+}
+@media (max-width:560px){
+  .grid,.voices{grid-template-columns:1fr}
+  .gem-facts{grid-template-columns:1fr 1fr}
+  .hero{padding-top:2.2rem}
+  .logo{font-size:1.25rem;letter-spacing:.3em}
+  .gem-info{padding:1.6rem}
+}
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}
+  html{scroll-behavior:auto}
+  .reveal{opacity:1;transform:none}
+}
+</style>
+</head>
+<body>
+<div class="announce">Complimentary insured delivery across Pakistan · Certified stones</div>
+<header>
+  <div class="wrap nav">
+    <a class="logo" href="#top">AURE<span>LLE</span></a>
+    <nav class="navlinks" aria-label="Main">
+      <a href="#collection">Collection</a><a href="#bespoke">Bespoke</a><a href="#atelier">Atelier</a><a href="#gems">Gemstones</a><a href="#visit">Visit</a>
+    </nav>
+    <div class="navacts">
+      <button class="iconbtn" id="wishBtn" aria-label="Wishlist">♡<span class="count" id="wishCount">0</span></button>
+      <button class="iconbtn" id="bagBtn" aria-label="Open bag">👜<span class="count" id="bagCount">0</span></button>
+    </div>
+  </div>
+</header>
+
+<main id="top">
+  <!-- HERO -->
+  <div class="hero">
+    <canvas id="sparkles" aria-hidden="true"></canvas>
+    <div class="wrap hero-grid">
+      <div>
+        <p class="eyebrow">Maison de Joaillerie · Est. 1998</p>
+        <h1>Light,<br>worn <em>close</em><br>to the skin.</h1>
+        <p class="lead">Rings, necklaces and earrings cut from certified stones and finished by hand — pieces made to be inherited, not replaced.</p>
+        <div class="hero-cta">
+          <a class="btn" href="#collection">Explore the collection</a>
+          <a class="btn ghost" href="#bespoke">Design your ring</a>
+        </div>
+        <div class="hero-stats">
+          <div><b>28 yrs</b><small>Of craftsmanship</small></div>
+          <div><b>18k</b><small>Solid gold only</small></div>
+          <div><b>100%</b><small>Certified stones</small></div>
+          <div><b>Lifetime</b><small>Care &amp; resizing</small></div>
+        </div>
+      </div>
+      <div class="arch">
+        <div class="frame"><img src="assets/img1.jpg" alt="Model wearing a sculpted gold chain necklace in profile"></div>
+        <div class="orbit" aria-hidden="true">
+          <svg viewBox="0 0 132 132"><defs><path id="circ" d="M66,66 m-50,0 a50,50 0 1,1 100,0 a50,50 0 1,1 -100,0"/></defs>
+          <text><textPath href="#circ">Aurelle · Fine Jewellery · Aurelle ·</textPath></text></svg>
+          <div class="core">◆</div>
+        </div>
+        <div class="price-chip"><small>The Chain, Nº 04</small><b>Rs 685,000</b></div>
+      </div>
+    </div>
+    <div class="vertical">Autumn Collection — MMXXVI</div>
+    <div class="marquee" aria-hidden="true"><div class="marquee-track" id="marquee"></div></div>
+  </div>
+
+  <!-- COLLECTION -->
+  <section id="collection">
+    <div class="wrap">
+      <div class="sec-head reveal">
+        <div><p class="eyebrow">The Collection</p><h2>Seven pieces,<br><em>one signature.</em></h2></div>
+        <p>Every stone is individually certified and every setting is polished under the loupe before it leaves the atelier. Tap a piece for detail.</p>
+      </div>
+      <div class="filters" id="filters" role="tablist" aria-label="Filter collection">
+        <button class="active" data-f="all">All pieces</button>
+        <button data-f="rings">Rings</button>
+        <button data-f="necklaces">Necklaces</button>
+        <button data-f="earrings">Earrings</button>
+        <button data-f="bracelets">Bracelets</button>
+      </div>
+      <div class="grid" id="grid"></div>
+    </div>
+  </section>
+
+  <!-- BESPOKE CONFIGURATOR -->
+  <section class="atelier-band" id="bespoke">
+    <div class="wrap">
+      <div class="sec-head reveal">
+        <div><p class="eyebrow">Bespoke Atelier</p><h2>Compose your<br><em>own ring.</em></h2></div>
+        <p style="color:#a9bda9">Choose the stone, the gold and the weight. The price updates as you design — our goldsmiths take it from there.</p>
+      </div>
+      <div class="conf">
+        <div class="ring-stage" aria-hidden="true">
+          <svg id="ringSvg" viewBox="0 0 300 340">
+            <defs>
+              <linearGradient id="bandGrad" x1="0" y1="0" x2="1" y2="1">
+                <stop id="bandA" offset="0" stop-color="#f3d98b"/><stop id="bandB" offset=".5" stop-color="#c9a45c"/><stop id="bandC" offset="1" stop-color="#8a6a2f"/>
+              </linearGradient>
+              <radialGradient id="gemGrad" cx=".35" cy=".3" r=".9">
+                <stop id="gemA" offset="0" stop-color="#ffffff"/><stop id="gemB" offset=".45" stop-color="#dfe9f5"/><stop id="gemC" offset="1" stop-color="#8fb2d9"/>
+              </radialGradient>
+            </defs>
+            <circle cx="150" cy="205" r="102" fill="none" stroke="url(#bandGrad)" stroke-width="17"/>
+            <circle cx="150" cy="205" r="102" fill="none" stroke="rgba(255,255,255,.35)" stroke-width="3" stroke-dasharray="140 520" stroke-linecap="round" transform="rotate(-38 150 205)"/>
+            <path d="M122 118 L150 88 L178 118" fill="none" stroke="url(#bandGrad)" stroke-width="9" stroke-linecap="round"/>
+            <g id="gemGroup" style="transform-origin:150px 72px;transition:transform .45s cubic-bezier(.2,.8,.2,1)">
+              <polygon points="150,14 196,52 178,112 122,112 104,52" fill="url(#gemGrad)" stroke="rgba(255,255,255,.75)" stroke-width="2"/>
+              <polygon points="150,14 196,52 104,52" fill="rgba(255,255,255,.55)"/>
+              <polygon points="104,52 150,112 122,112" fill="rgba(0,0,0,.10)"/>
+              <polygon points="196,52 150,112 178,112" fill="rgba(0,0,0,.16)"/>
+              <path d="M128 34 L142 22 M170 30 L182 44" stroke="#fff" stroke-width="3" stroke-linecap="round" opacity=".9"/>
+            </g>
+            <circle cx="112" cy="122" r="6" fill="url(#gemGrad)"/><circle cx="188" cy="122" r="6" fill="url(#gemGrad)"/>
+          </svg>
+        </div>
+        <div>
+          <p class="opt-label">01 · Centre stone</p>
+          <div class="swatches" id="gemSwatches"></div>
+          <p class="opt-label">02 · Gold</p>
+          <div class="swatches" id="metalSwatches"></div>
+          <p class="opt-label">03 · Stone weight</p>
+          <div class="carat-row"><span>Carat</span><b id="caratVal">1.00 ct</b></div>
+          <input type="range" id="carat" min="0.3" max="3" step="0.1" value="1" aria-label="Carat weight">
+          <div class="conf-price">
+            <div><small>Your ring, made to order</small><b id="confPrice">Rs 0</b></div>
+            <button class="btn" id="addCustom">Add bespoke ring to bag</button>
+          </div>
+          <p style="color:#a9bda9;font-size:.88rem;margin-top:1rem">Handmade in 3–4 weeks · Free engraving inside the band · Certificate &amp; valuation included.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ATELIER -->
+  <section id="atelier">
+    <div class="wrap craft">
+      <div class="imgwrap reveal"><img src="assets/img2.jpg" alt="Goldsmith filing a gold ring by hand at the workbench"></div>
+      <div class="reveal">
+        <p class="eyebrow">Inside the Atelier</p>
+        <h2 style="font-size:clamp(2rem,4.5vw,3.1rem);margin:.7rem 0 1rem">Four hands touch<br><em style="font-family:'Cormorant Garamond',serif;font-style:italic;color:var(--gold)">every piece.</em></h2>
+        <div class="step"><b>01</b><div><h3>The sketch</h3><p>Each design begins as a pencil drawing, refined with you over tea in the salon or on a video call.</p></div></div>
+        <div class="step"><b>02</b><div><h3>The stone</h3><p>We present three certified stones side by side under daylight lamps — you choose with your own eyes.</p></div></div>
+        <div class="step"><b>03</b><div><h3>The making</h3><p>Cast, filed and set by a single goldsmith from start to finish, so one hand owns the result.</p></div></div>
+        <div class="step"><b>04</b><div><h3>The loupe</h3><p>Nothing leaves until it passes a 10× inspection and a final polish. Then it is sealed with its certificate.</p></div></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- GEMSTONES -->
+  <section id="gems" style="background:var(--bg2)">
+    <div class="wrap">
+      <div class="sec-head reveal">
+        <div><p class="eyebrow">Gemstone Library</p><h2>Know your <em>stone.</em></h2></div>
+        <p>Hardness, origin and character — the short education our clients get before they choose.</p>
+      </div>
+      <div class="gem-tabs" id="gemTabs"></div>
+      <div class="gem-panel reveal" id="gemPanel"></div>
+    </div>
+  </section>
+
+  <!-- VOICES -->
+  <section>
+    <div class="wrap">
+      <div class="sec-head reveal">
+        <div><p class="eyebrow">Worn &amp; Loved</p><h2>From our <em>clients.</em></h2></div>
+      </div>
+      <div class="voices">
+        <article class="voice reveal"><div class="stars">★★★★★</div><p>“The sapphire changes colour from morning to candlelight. I have stopped wearing everything else.”</p><small>Ayesha K. — Lahore</small></article>
+        <article class="voice reveal"><div class="stars">★★★★★</div><p>“They rebuilt my grandmother's ring around her original stone. It came back better than the photograph.”</p><small>Daniel R. — Karachi</small></article>
+        <article class="voice reveal"><div class="stars">★★★★★</div><p>“Proposal in Hunza, ring from Aurelle. She said yes before I finished the question.”</p><small>Hamza S. — Islamabad</small></article>
+      </div>
+    </div>
+  </section>
+
+  <!-- VISIT -->
+  <section id="visit" style="background:var(--bg2)">
+    <div class="wrap visit">
+      <div class="reveal">
+        <p class="eyebrow">Private Appointments</p>
+        <h2 style="font-size:clamp(2rem,4.5vw,3.1rem);margin:.7rem 0 1rem">Visit the <em style="font-family:'Cormorant Garamond',serif;font-style:italic;color:var(--gold)">salon.</em></h2>
+        <p style="color:var(--muted);max-width:28rem">One client at a time, stones on velvet, no rush. Tell us when — we will prepare a selection around your taste and budget.</p>
+        <div class="step"><b>◈</b><div><h3>The Salon</h3><p>14-B Emerald Lane, Clifton, Karachi · Mon–Sat, 11am–8pm</p></div></div>
+        <div class="step"><b>◈</b><div><h3>Video consultation</h3><p>Stones shown live under daylight lamps, wherever you are.</p></div></div>
+        <div class="step"><b>◈</b><div><h3>Care for life</h3><p>Free cleaning, inspection and one resizing on every Aurelle piece, forever.</p></div></div>
+      </div>
+      <div class="reveal">
+        <form id="apptForm">
+          <div class="field"><label for="aName">Your name</label><input id="aName" required placeholder="Full name" autocomplete="name"></div>
+          <div class="field"><label for="aPhone">Phone / WhatsApp</label><input id="aPhone" required placeholder="03xx xxxxxxx" autocomplete="tel"></div>
+          <div class="field"><label for="aService">I am interested in</label>
+            <select id="aService"><option>Engagement ring</option><option>Bespoke commission</option><option>Wedding bands</option><option>Heirloom redesign</option><option>Just browsing the collection</option></select></div>
+          <div class="field"><label for="aDate">Preferred date</label><input id="aDate" type="date" required></div>
+          <div class="field"><label for="aNote">Anything we should prepare?</label><textarea id="aNote" rows="3" placeholder="Stone, budget, occasion…"></textarea></div>
+          <button class="btn" type="submit" style="width:100%;justify-content:center">Request appointment slip</button>
+          <p id="apptMsg" style="color:var(--muted);font-size:.88rem"></p>
+        </form>
+        <div class="faq" style="margin-top:2.4rem">
+          <details><summary>Are your stones certified?</summary><p>Yes. Diamonds carry GIA or IGI certificates; coloured stones carry independent lab reports. The certificate number is engraved on the piece where size allows.</p></details>
+          <details><summary>Can I exchange or resize?</summary><p>Collection pieces can be exchanged within 30 days. Resizing is free once, and lifetime care — cleaning and inspection — is always complimentary.</p></details>
+          <details><summary>How long does bespoke take?</summary><p>Three to four weeks from stone selection. Urgent proposals happen more often than you'd think — ask us, we have performed miracles in nine days.</p></details>
+          <details><summary>Do you deliver outside Karachi?</summary><p>Insured, discreet delivery across Pakistan in 2–4 days, signature on arrival. International shipping on request.</p></details>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="foot">
+      <div><a class="logo" href="#top" style="color:#f0ead8">AURE<span>LLE</span></a>
+        <p style="color:#8fae97;max-width:20rem">Fine jewellery hand-finished in Karachi since 1998. Certified stones, solid 18k gold, care for life.</p></div>
+      <div><h3>Collection</h3><a href="#collection">Rings</a><a href="#collection">Necklaces</a><a href="#collection">Earrings</a><a href="#collection">Bracelets</a></div>
+      <div><h3>Maison</h3><a href="#bespoke">Bespoke rings</a><a href="#atelier">The atelier</a><a href="#gems">Gemstone library</a><a href="#visit">Appointments</a></div>
+      <div><h3>Care</h3><a href="#visit">Lifetime care</a><a href="#visit">Resizing</a><a href="#visit">Certificates</a><a href="#visit">Delivery</a></div>
+    </div>
+    <div class="foot-bottom"><span>© 2026 Aurelle Maison de Joaillerie</span><span>14-B Emerald Lane, Clifton, Karachi</span></div>
+  </div>
+</footer>
+
+<!-- BAG DRAWER -->
+<div class="scrim" id="scrim"></div>
+<aside class="drawer" id="drawer" aria-label="Shopping bag">
+  <div class="drawer-head"><h3>Your bag</h3><button class="iconbtn" id="closeDrawer" aria-label="Close bag">✕</button></div>
+  <div class="drawer-body" id="bagBody"></div>
+  <div class="drawer-foot">
+    <div class="total-row"><span>Total</span><span id="bagTotal">Rs 0</span></div>
+    <button class="btn" id="copyOrder">Copy order summary</button>
+    <button class="btn ghost" id="downloadOrder">Download order slip</button>
+    <p style="color:var(--muted);font-size:.82rem;margin:.4rem 0 0;text-align:center">Insured delivery &amp; certificate included with every piece.</p>
+  </div>
+</aside>
+
+<!-- QUICK VIEW -->
+<div class="modal" id="modal" role="dialog" aria-modal="true">
+  <div class="modal-card" id="modalCard"></div>
+</div>
+<div class="toast" id="toast" role="status"></div>
+
+<script>
+var PRODUCTS=[
+ {id:'riviere',name:'Rivière Diamond Band',cat:'rings',tag:'Bestseller',img:'assets/img3.jpg',price:485000,was:540000,desc:'Three rows of round brilliant diamonds pavé-set in 18k yellow gold.',detail:'1.85 ct total · VS1 · F colour · 18k gold'},
+ {id:'chain',name:'The Chain, Nº 04',cat:'necklaces',tag:'New season',img:'assets/img1.jpg',price:685000,desc:'Sculpted interlocking links, each polished by hand, worn close at the collarbone.',detail:'18k gold · 42 cm · hand-finished links'},
+ {id:'emerald',name:'Emerald Garden Studs',cat:'earrings',tag:'Atelier pick',img:'assets/img4.jpg',price:395000,was:440000,desc:'Emerald-cut Zambian emeralds framed by diamond leaves on dark gold.',detail:'2.10 ct emeralds · 0.34 ct diamonds · 18k gold'},
+ {id:'bangle',name:'Solenne Gold Bangle',cat:'bracelets',tag:'Everyday icon',img:'assets/img5.jpg',price:265000,desc:'A single unbroken curve of 18k gold with a hidden hinge — nothing to catch, nothing to add.',detail:'18k gold · hidden clasp · 3 sizes'},
+ {id:'pearl',name:'Noir Pearl Strand',cat:'necklaces',tag:'Limited',img:'assets/img6.jpg',price:520000,desc:'Hand-knotted South Sea pearls with a diamond-set clasp, graded for lustre first.',detail:'9–10 mm pearls · diamond clasp · 45 cm'},
+ {id:'sapphire',name:'Midnight Sapphire Ring',cat:'rings',tag:'One of one',img:'assets/img7.jpg',price:640000,was:715000,desc:'An oval Ceylon sapphire in a claw setting that lets light in from every side.',detail:'2.40 ct sapphire · unheated · 18k gold'},
+ {id:'pendant',name:'Cluster Diamond Pendant',cat:'necklaces',tag:'Gift ready',img:'assets/img8.jpg',price:340000,desc:'Seven brilliant diamonds clustered to read as one larger stone, on a twisted gold chain.',detail:'0.90 ct total · VS2 · 18k gold chain'}
+];
+var GEMS={
+ diamond:{label:'Diamond',img:'assets/img3.jpg',title:'Diamond — the April stone',text:'The hardest natural material on earth, and the only gem made of a single element. We buy VS clarity and F–H colour or better, because that is where the eye stops seeing difference and the price keeps climbing.',facts:[['10','Mohs hardness'],['F–H','Colour we stock'],['GIA / IGI','Certificate']]},
+ emerald:{label:'Emerald',img:'assets/img4.jpg',title:'Emerald — the May stone',text:'Zambian emeralds carry a cooler, deeper green than Colombian stones and take a polish beautifully. Their natural inclusions are called jardin — garden — and a flawless emerald should make you suspicious, not happy.',facts:[['7.5–8','Mohs hardness'],['Zambia','Our source'],['Jardin','Natural inclusions']]},
+ sapphire:{label:'Sapphire',img:'assets/img7.jpg',title:'Sapphire — the September stone',text:'Second only to diamond in hardness, which makes it the wisest coloured stone for a ring worn every day. Our Ceylon sapphires are unheated — rarer, and the colour is entirely nature\u2019s work.',facts:[['9','Mohs hardness'],['Ceylon','Our source'],['Unheated','Treatment']]},
+ pearl:{label:'Pearl',img:'assets/img6.jpg',title:'Pearl — the June stone',text:'The only gem made by a living creature, and the only one that needs no cutting. We grade for lustre before size: a smaller pearl that glows beats a larger one that merely shines.',facts:[['2.5–4.5','Mohs hardness'],['South Sea','Our source'],['Hand-knotted','On silk']]}
+};
+var CONF_GEMS=[
+ {key:'diamond',label:'Diamond',rate:420000,cols:['#ffffff','#dfe9f5','#8fb2d9'],dot:'linear-gradient(135deg,#fff,#b9cfe8)'},
+ {key:'emerald',label:'Emerald',rate:260000,cols:['#b8f4d4','#12b76a','#045c36'],dot:'linear-gradient(135deg,#2ee59d,#045c36)'},
+ {key:'sapphire',label:'Sapphire',rate:240000,cols:['#bcd4ff','#2f6bff','#0a2a7a'],dot:'linear-gradient(135deg,#5b8cff,#0a2a7a)'},
+ {key:'ruby',label:'Ruby',rate:300000,cols:['#ffc2cd','#e11d48','#6d071a'],dot:'linear-gradient(135deg,#fb7185,#6d071a)'}
+];
+var METALS=[
+ {key:'yellow',label:'Yellow gold',fee:95000,cols:['#f3d98b','#c9a45c','#8a6a2f'],dot:'linear-gradient(135deg,#f3d98b,#a87f35)'},
+ {key:'rose',label:'Rose gold',fee:95000,cols:['#ffd9c4','#e8a184','#9c5a3c'],dot:'linear-gradient(135deg,#ffd9c4,#c97b57)'},
+ {key:'white',label:'White gold',fee:115000,cols:['#ffffff','#cfd4d9','#8b939c'],dot:'linear-gradient(135deg,#fff,#9aa3ad)'}
+];
+function fmt(n){return 'Rs '+Math.round(n).toLocaleString('en-PK')}
+function $(s){return document.querySelector(s)}
+var bag=[],wishlist={};
+var toastT;
+function toast(msg){var t=$('#toast');t.textContent=msg;t.classList.add('show');clearTimeout(toastT);toastT=setTimeout(function(){t.classList.remove('show')},2600)}
+
+/* marquee */
+(function(){var items=['Certified Stones','18k Solid Gold','Hand-Finished in Karachi','Lifetime Care','Insured Delivery','Bespoke in 3–4 Weeks'];
+ var html=items.concat(items).map(function(i){return '<span>'+i+' ◆</span>'}).join('');$('#marquee').innerHTML=html+html;})();
+
+/* collection */
+function renderGrid(filter){
+ $('#grid').innerHTML=PRODUCTS.filter(function(p){return filter==='all'||p.cat===filter}).map(function(p){
+  return '<article class="pcard"><div class="ph" data-view="'+p.id+'"><img src="'+p.img+'" alt="'+p.name+'" loading="lazy">'
+  +'<span class="tag">'+p.tag+'</span><button class="wish'+(wishlist[p.id]?' on':'')+'" data-wish="'+p.id+'" aria-label="Add '+p.name+' to wishlist">'+(wishlist[p.id]?'♥':'♡')+'</button></div>'
+  +'<div class="pbody"><small>'+p.cat.slice(0,-1)+' · '+p.detail.split('·').pop().trim()+'</small><h3>'+p.name+'</h3><p>'+p.desc+'</p>'
+  +'<div class="prow"><span class="price">'+(p.was?'<s>'+fmt(p.was)+'</s>':'')+fmt(p.price)+'</span>'
+  +'<button class="addbtn" data-add="'+p.id+'">Add to bag</button></div></div></article>';
+ }).join('');
+}
+renderGrid('all');
+$('#filters').addEventListener('click',function(e){
+ var b=e.target.closest('button');if(!b)return;
+ document.querySelectorAll('#filters button').forEach(function(x){x.classList.remove('active')});
+ b.classList.add('active');renderGrid(b.dataset.f);
+});
+$('#grid').addEventListener('click',function(e){
+ var w=e.target.closest('[data-wish]'),a=e.target.closest('[data-add]'),v=e.target.closest('[data-view]');
+ if(w){e.stopPropagation();var id=w.dataset.wish;wishlist[id]=!wishlist[id];if(!wishlist[id])delete wishlist[id];
+   updateCounts();w.classList.toggle('on',!!wishlist[id]);w.textContent=wishlist[id]?'♥':'♡';
+   toast(wishlist[id]?'Saved to your wishlist ♡':'Removed from wishlist');return;}
+ if(a){addToBag(PRODUCTS.find(function(p){return p.id===a.dataset.add}));return;}
+ if(v){openQuick(PRODUCTS.find(function(p){return p.id===v.dataset.view}));}
+});
+
+/* bag */
+function addToBag(item,note){
+ var key=item.id+(note?'|'+note:'');
+ var found=bag.find(function(x){return x.key===key});
+ if(found)found.qty++;else bag.push({key:key,id:item.id,name:item.name,img:item.img,price:item.price,qty:1,note:note||''});
+ updateCounts();renderBag();toast(item.name+' added to your bag ◆');
+}
+function updateCounts(){
+ $('#bagCount').textContent=bag.reduce(function(s,x){return s+x.qty},0);
+ $('#wishCount').textContent=Object.keys(wishlist).length;
+}
+function renderBag(){
+ var body=$('#bagBody');
+ if(!bag.length){body.innerHTML='<div class="empty"><div class="big">◆</div><p>Your bag is empty.<br>Beautiful things take a moment to choose.</p></div>';}
+ else body.innerHTML=bag.map(function(x,i){
+  return '<div class="bag-item"><img src="'+x.img+'" alt=""><div style="flex:1"><h4>'+x.name+'</h4>'
+  +(x.note?'<small>'+x.note+'</small><br>':'')+'<small>'+fmt(x.price)+'</small><br>'
+  +'<span class="qty"><button data-q="-1" data-i="'+i+'" aria-label="Decrease quantity">−</button><span>'+x.qty+'</span><button data-q="1" data-i="'+i+'" aria-label="Increase quantity">+</button></span> '
+  +'<button class="remove" data-rm="'+i+'">Remove</button></div><b style="font-family:Marcellus,serif;font-weight:400">'+fmt(x.price*x.qty)+'</b></div>';
+ }).join('');
+ $('#bagTotal').textContent=fmt(bag.reduce(function(s,x){return s+x.price*x.qty},0));
+}
+renderBag();
+$('#bagBody').addEventListener('click',function(e){
+ var q=e.target.closest('[data-q]'),r=e.target.closest('[data-rm]');
+ if(q){var it=bag[+q.dataset.i];it.qty+=+q.dataset.q;if(it.qty<1)bag.splice(+q.dataset.i,1);}
+ if(r)bag.splice(+r.dataset.rm,1);
+ if(q||r){updateCounts();renderBag();}
+});
+function openDrawer(o){$('#drawer').classList.toggle('open',o);$('#scrim').classList.toggle('open',o)}
+$('#bagBtn').onclick=function(){openDrawer(true)};
+$('#closeDrawer').onclick=function(){openDrawer(false)};
+$('#scrim').onclick=function(){openDrawer(false);closeModal()};
+$('#wishBtn').onclick=function(){
+ var names=Object.keys(wishlist).map(function(id){var p=PRODUCTS.find(function(x){return x.id===id});return p?p.name:id});
+ toast(names.length?'Wishlist: '+names.join(' · '):'Your wishlist is empty — tap ♡ on a piece');
+};
+function orderText(){
+ if(!bag.length)return '';
+ var lines=['AURELLE — Order Summary',''];
+ bag.forEach(function(x){lines.push(x.qty+' × '+x.name+(x.note?' ('+x.note+')':'')+' — '+fmt(x.price*x.qty))});
+ lines.push('','Total: '+fmt(bag.reduce(function(s,x){return s+x.price*x.qty},0)),'Insured delivery & certificate included.');
+ return lines.join('\n');
+}
+$('#copyOrder').onclick=function(){
+ var t=orderText();if(!t){toast('Your bag is empty');return;}
+ if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(t).then(function(){toast('Order summary copied — send it to us on WhatsApp')},function(){toast('Copy failed — use the download slip')});}
+ else toast('Copy not available here — use the download slip');
+};
+$('#downloadOrder').onclick=function(){
+ var t=orderText();if(!t){toast('Your bag is empty');return;}
+ var a=document.createElement('a');a.href=URL.createObjectURL(new Blob([t],{type:'text/plain'}));a.download='aurelle-order-slip.txt';a.click();
+ setTimeout(function(){URL.revokeObjectURL(a.href)},2000);toast('Order slip downloaded');
+};
+
+/* quick view */
+var modalSize='';
+function openQuick(p){
+ modalSize='';
+ var sizes=p.cat==='rings'?[12,14,16,18,20]:p.cat==='bracelets'?['S','M','L']:[];
+ $('#modalCard').innerHTML='<button class="close-x" id="closeModal" aria-label="Close">✕</button><img src="'+p.img+'" alt="'+p.name+'">'
+ +'<div class="modal-info"><p class="eyebrow">'+p.tag+' · '+p.cat.slice(0,-1)+'</p><h3>'+p.name+'</h3><p>'+p.desc+'</p>'
+ +'<p style="color:var(--gold);letter-spacing:.08em">'+p.detail+'</p>'
+ +(sizes.length?'<label>'+(p.cat==='rings'?'Ring size':'Bangle size')+'</label><div class="sizes">'+sizes.map(function(s){return '<button data-size="'+s+'">'+s+'</button>'}).join('')+'</div>':'')
+ +'<div class="prow" style="margin-top:1rem"><span class="price" style="font-size:1.5rem">'+fmt(p.price)+'</span></div>'
+ +'<button class="btn" id="modalAdd" style="width:100%;justify-content:center;margin-top:1.2rem">Add to bag</button>'
+ +'<p style="font-size:.85rem">Certificate, valuation &amp; insured delivery included. Free resizing once.</p></div>';
+ $('#modal').classList.add('open');$('#scrim').classList.add('open');
+ $('#closeModal').onclick=closeModal;
+ document.querySelectorAll('#modalCard [data-size]').forEach(function(b){b.onclick=function(){
+   document.querySelectorAll('#modalCard [data-size]').forEach(function(x){x.classList.remove('active')});
+   b.classList.add('active');modalSize=b.dataset.size;};});
+ $('#modalAdd').onclick=function(){
+   if(sizes.length&&!modalSize){toast('Please choose a size first');return;}
+   addToBag(p,modalSize?('Size '+modalSize):'');closeModal();openDrawer(true);};
+}
+function closeModal(){$('#modal').classList.remove('open');if(!$('#drawer').classList.contains('open'))$('#scrim').classList.remove('open')}
+$('#modal').addEventListener('click',function(e){if(e.target===this)closeModal()});
+document.addEventListener('keydown',function(e){if(e.key==='Escape'){closeModal();openDrawer(false)}});
+
+/* configurator */
+var conf={gem:CONF_GEMS[0],metal:METALS[0],carat:1};
+function swatchRow(el,items,activeKey,onPick){
+ el.innerHTML=items.map(function(it){return '<button class="swatch'+(it.key===activeKey?' active':'')+'" data-k="'+it.key+'"><i style="background:'+it.dot+'"></i>'+it.label+'</button>'}).join('');
+ el.querySelectorAll('button').forEach(function(b){b.onclick=function(){onPick(items.find(function(x){return x.key===b.dataset.k}))}});
+}
+function confPrice(){return conf.metal.fee+conf.gem.rate*Math.pow(conf.carat,1.35)}
+function renderConf(){
+ swatchRow($('#gemSwatches'),CONF_GEMS,conf.gem.key,function(g){conf.gem=g;renderConf()});
+ swatchRow($('#metalSwatches'),METALS,conf.metal.key,function(m){conf.metal=m;renderConf()});
+ $('#gemA').setAttribute('stop-color',conf.gem.cols[0]);
+ $('#gemB').setAttribute('stop-color',conf.gem.cols[1]);
+ $('#gemC').setAttribute('stop-color',conf.gem.cols[2]);
+ $('#bandA').setAttribute('stop-color',conf.metal.cols[0]);
+ $('#bandB').setAttribute('stop-color',conf.metal.cols[1]);
+ $('#bandC').setAttribute('stop-color',conf.metal.cols[2]);
+ var scale=0.72+conf.carat*0.22;
+ $('#gemGroup').style.transform='scale('+scale+')';
+ $('#caratVal').textContent=conf.carat.toFixed(2)+' ct';
+ $('#confPrice').textContent=fmt(confPrice());
+}
+$('#carat').addEventListener('input',function(){conf.carat=parseFloat(this.value);renderConf()});
+renderConf();
+$('#addCustom').onclick=function(){
+ addToBag({id:'bespoke',name:'Bespoke '+conf.gem.label+' Ring',img:'assets/img7.jpg',price:Math.round(confPrice())},
+   conf.carat.toFixed(2)+' ct '+conf.gem.label.toLowerCase()+' · 18k '+conf.metal.label.toLowerCase());
+ openDrawer(true);
+};
+
+/* gemstone library */
+function renderGem(key){
+ document.querySelectorAll('#gemTabs button').forEach(function(b){b.classList.toggle('active',b.dataset.g===key)});
+ var g=GEMS[key];
+ $('#gemPanel').innerHTML='<img src="'+g.img+'" alt="'+g.label+' jewellery"><div class="gem-info"><p class="eyebrow">Gemstone Library</p><h3>'+g.title+'</h3><p>'+g.text+'</p>'
+ +'<div class="gem-facts">'+g.facts.map(function(f){return '<div><b>'+f[0]+'</b><small>'+f[1]+'</small></div>'}).join('')+'</div></div>';
+}
+$('#gemTabs').innerHTML=Object.keys(GEMS).map(function(k){return '<button data-g="'+k+'">'+GEMS[k].label+'</button>'}).join('');
+$('#gemTabs').addEventListener('click',function(e){var b=e.target.closest('button');if(b)renderGem(b.dataset.g)});
+renderGem('diamond');
+
+/* appointment */
+$('#aDate').min=new Date().toISOString().slice(0,10);
+$('#apptForm').addEventListener('submit',function(e){
+ e.preventDefault();
+ var name=$('#aName').value.trim(),phone=$('#aPhone').value.trim(),svc=$('#aService').value,date=$('#aDate').value,note=$('#aNote').value.trim();
+ var nice=new Date(date+'T00:00:00').toLocaleDateString('en-GB',{weekday:'long',day:'numeric',month:'long',year:'numeric'});
+ var slip=['AURELLE — Appointment Request','Name: '+name,'Phone: '+phone,'Interested in: '+svc,'Preferred date: '+nice,note?('Notes: '+note):'','Salon: 14-B Emerald Lane, Clifton, Karachi'].filter(Boolean).join('\n');
+ var a=document.createElement('a');a.href=URL.createObjectURL(new Blob([slip],{type:'text/plain'}));a.download='aurelle-appointment.txt';a.click();
+ setTimeout(function(){URL.revokeObjectURL(a.href)},2000);
+ $('#apptMsg').textContent='Thank you, '+name.split(' ')[0]+'. Your appointment slip for '+nice+' has downloaded — send it to us on WhatsApp to confirm your hour.';
+ toast('Appointment slip ready ◆');
+});
+
+/* reveal + sparkles */
+var io=new IntersectionObserver(function(es){es.forEach(function(en){if(en.isIntersecting){en.target.classList.add('in');io.unobserve(en.target)}})},{threshold:.12});
+document.querySelectorAll('.reveal').forEach(function(el){io.observe(el)});
+(function(){
+ if(window.matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+ var c=$('#sparkles'),ctx=c.getContext('2d'),W,H,pts=[];
+ function size(){W=c.width=c.offsetWidth;H=c.height=c.offsetHeight}
+ size();window.addEventListener('resize',size);
+ for(var i=0;i<55;i++)pts.push({x:Math.random(),y:Math.random(),r:Math.random()*1.8+.4,p:Math.random()*Math.PI*2,s:.008+Math.random()*.02});
+ (function tick(){
+  ctx.clearRect(0,0,W,H);
+  pts.forEach(function(pt){pt.p+=pt.s;var a=.25+.75*Math.abs(Math.sin(pt.p));
+   ctx.beginPath();ctx.arc(pt.x*W,pt.y*H,pt.r,0,7);ctx.fillStyle='rgba(201,164,92,'+a+')';ctx.fill();});
+  requestAnimationFrame(tick);
+ })();
+})();
+</script>
+</body>
+</html>
